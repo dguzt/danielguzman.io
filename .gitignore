@@ -26,3 +26,6 @@ pnpm-debug.log*
 # private learning notes and tutor setup
 CLAUDE.local.md
 .learning/
+
+# local VS Code workspaces (point at sibling repos on this machine)
+*.code-workspace

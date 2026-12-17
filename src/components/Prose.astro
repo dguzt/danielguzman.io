@@ -1,0 +1,58 @@
+---
+---
+
+<div data-prose>
+  <slot />
+</div>
+
+<style>
+  [data-prose] {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: var(--color-soft);
+    font-size: var(--text-md);
+    line-height: 1.7;
+  }
+
+  [data-prose] :global(h2) {
+    margin: 3rem 0 0.5rem;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  [data-prose] :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  [data-prose] :global(h2)::before {
+    content: '## ' / '';
+  }
+
+  [data-prose] :global(p) {
+    margin: 0;
+  }
+
+  [data-prose] :global(img) {
+    width: 100%;
+    height: auto;
+    margin-block: 0.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+
+  [data-prose] :global(a) {
+    color: var(--color-fg);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 4px;
+  }
+
+  [data-prose] :global(a:hover) {
+    color: var(--color-blue);
+    text-decoration-color: var(--color-blue);
+  }
+</style>

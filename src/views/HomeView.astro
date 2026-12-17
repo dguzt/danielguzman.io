@@ -1,20 +1,19 @@
 ---
+import { Image } from 'astro:assets';
 import FeaturedRow from '@/components/FeaturedRow.astro';
 import ProfilePhoto from '@/components/ProfilePhoto.astro';
+import ProjectStatus from '@/components/ProjectStatus.astro';
 import Row from '@/components/Row.astro';
 import Section from '@/components/Section.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
-import StatusLoop from '@/components/StatusLoop.astro';
-import { getLang, localizePath, useTranslations } from '@/i18n/utils';
-import { homeContent } from '@/lib/home-content';
-import { hrefIfBuilt } from '@/lib/routes';
+import { getLang, useTranslations } from '@/i18n/utils';
+import { getProjects, projectHref } from '@/lib/projects';
 import { author } from '@/lib/site';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
-const { currentProject, learningDesign, otherBuilds } = homeContent[lang];
-const linkTo = (href: string) => hrefIfBuilt(localizePath(href, lang));
+const [latest, ...otherBuilds] = await getProjects(lang);
 ---
 
 <BaseLayout title={author} description={t('site.description')}>
@@ -28,51 +27,38 @@ const linkTo = (href: string) => hrefIfBuilt(localizePath(href, lang));
     </div>
   </section>
 
-  <Section heading={t('home.building')}>
-    <FeaturedRow
-      title={currentProject.title}
-      description={currentProject.summary}
-      href={linkTo(currentProject.href)}
-    >
-      <StatusLoop
-        slot="meta"
-        label={t('status.inProgress')}
-        words={[
-          t('status.building'),
-          t('status.thinking'),
-          t('status.testing'),
-          t('status.pivoting'),
-        ]}
-      />
-    </FeaturedRow>
-  </Section>
+  {latest && (
+    <Section heading={t('home.latest')}>
+      <FeaturedRow
+        title={latest.data.title}
+        description={latest.data.summary}
+        href={projectHref(latest, lang)}
+      >
+        <ProjectStatus slot="meta" status={latest.data.status} lang={lang} />
+        {latest.data.cover && (
+          <Image
+            src={latest.data.cover.src}
+            alt={latest.data.cover.alt}
+            widths={[820, 1600]}
+            sizes="(min-width: 820px) 820px, 100vw"
+            class="mt-2 h-auto w-full rounded-lg ring-1 ring-line"
+          />
+        )}
+      </FeaturedRow>
+    </Section>
+  )}
 
-  <Section heading={t('home.teaching')}>
-    <Row
-      title={learningDesign.title}
-      description={learningDesign.summary}
-      href={linkTo(learningDesign.href)}
-    >
-      <span slot="meta">{learningDesign.label}</span>
-    </Row>
-  </Section>
-
-  <p class="font-mono text-sm text-muted">
-    {t('home.alsoBuilt')}:{' '}
-    {otherBuilds.map(({ label, href }, index) => {
-      const target = linkTo(href);
-      return (
-        <>
-          {target ? (
-            <a href={target} class="text-fg hover:text-white">
-              {label}
-            </a>
-          ) : (
-            <span class="text-fg">{label}</span>
-          )}
-          {index < otherBuilds.length - 1 && ', '}
-        </>
-      );
-    })}
-  </p>
+  {otherBuilds.length > 0 && (
+    <Section heading={t('home.alsoBuilt')}>
+      {otherBuilds.map((project) => (
+        <Row
+          title={project.data.title}
+          description={project.data.summary}
+          href={projectHref(project, lang)}
+        >
+          <ProjectStatus slot="meta" status={project.data.status} lang={lang} />
+        </Row>
+      ))}
+    </Section>
+  )}
 </BaseLayout>

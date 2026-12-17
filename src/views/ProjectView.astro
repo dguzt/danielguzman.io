@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import BackLink from '@/components/BackLink.astro';
+import StackList from '@/components/StackList.astro';
+import ProjectLinks from '@/components/ProjectLinks.astro';
+import ProjectStatus from '@/components/ProjectStatus.astro';
+import Prose from '@/components/Prose.astro';
+import { getLang, localizePath, useTranslations } from '@/i18n/utils';
+import type { Project } from '@/lib/projects';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { title, summary, status, stack, links } = project.data;
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const { Content } = await render(project);
+---
+
+<BaseLayout title={`${title} — Daniel Guzman`} description={summary}>
+  <section class="flex flex-col gap-4.5">
+    <BackLink href={localizePath('/projects', lang)} label={t('project.back')} />
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+      <h1 class="text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>
+      <ProjectStatus status={status} lang={lang} />
+    </div>
+    <p class="text-lg leading-relaxed text-soft">{summary}</p>
+    {links.length > 0 && <ProjectLinks links={links} />}
+  </section>
+  {stack.length > 0 && <StackList label={t('project.stack')} items={stack} />}
+  <Prose>
+    <Content />
+  </Prose>
+</BaseLayout>

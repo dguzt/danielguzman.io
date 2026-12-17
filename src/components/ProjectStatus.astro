@@ -1,0 +1,24 @@
+---
+import StatusLabel from './StatusLabel.astro';
+import StatusLoop from './StatusLoop.astro';
+import type { Lang } from '@/i18n/ui';
+import { useTranslations } from '@/i18n/utils';
+import type { ProjectStatus as Status } from '@/lib/project-taxonomy';
+
+interface Props {
+  status: Status;
+  lang: Lang;
+}
+
+const { status, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+{status === 'building' ? (
+  <StatusLoop
+    label={t('status.inProgress')}
+    words={[t('status.building'), t('status.thinking'), t('status.testing'), t('status.pivoting')]}
+  />
+) : (
+  <StatusLabel status={status} label={t(`projectStatus.${status}`)} />
+)}

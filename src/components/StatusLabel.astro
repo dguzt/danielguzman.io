@@ -1,0 +1,21 @@
+---
+import type { ProjectStatus } from '@/lib/project-taxonomy';
+
+interface Props {
+  status: Exclude<ProjectStatus, 'building'>;
+  label: string;
+}
+
+const { status, label } = Astro.props;
+const display: Record<Props['status'], { glyph: string; color: string }> = {
+  live: { glyph: '●', color: 'text-green' },
+  paused: { glyph: '‖', color: 'text-yellow' },
+  archived: { glyph: '○', color: 'text-muted' },
+};
+const { glyph, color } = display[status];
+---
+
+<span class:list={['font-mono text-sm whitespace-nowrap', color]}>
+  <span aria-hidden="true">{glyph} </span>
+  {label}
+</span>

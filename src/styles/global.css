@@ -18,3 +18,11 @@
     @apply rounded-xs outline-2 outline-offset-2 outline-blue;
   }
 }
+
+@utility link {
+  @apply underline decoration-line underline-offset-4 transition-colors hover:text-blue hover:decoration-blue;
+}
+
+@utility link-quiet {
+  @apply no-underline transition-colors hover:text-blue hover:underline hover:decoration-blue;
+}

@@ -1,0 +1,27 @@
+---
+import PageIntro from '@/components/PageIntro.astro';
+import ProjectStatus from '@/components/ProjectStatus.astro';
+import Row from '@/components/Row.astro';
+import { getLang, useTranslations } from '@/i18n/utils';
+import { getProjects, projectHref } from '@/lib/projects';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const lang = getLang(Astro.currentLocale);
+const t = useTranslations(lang);
+const projects = await getProjects(lang);
+---
+
+<BaseLayout title={`${t('projects.title')} — Daniel Guzman`} description={t('projects.intro')}>
+  <PageIntro title={t('projects.title')} intro={t('projects.intro')} />
+  <section>
+    {projects.map((project) => (
+      <Row
+        title={project.data.title}
+        description={project.data.summary}
+        href={projectHref(project, lang)}
+      >
+        <ProjectStatus slot="meta" status={project.data.status} lang={lang} />
+      </Row>
+    ))}
+  </section>
+</BaseLayout>
