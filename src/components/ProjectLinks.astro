@@ -1,0 +1,29 @@
+---
+import SocialIcon from './SocialIcon.astro';
+import { linkKind, linkTarget } from '@/lib/links';
+
+interface Props {
+  links: { label: string; href: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-3">
+  {links.map(({ label, href }) => {
+    const kind = linkKind(href);
+    return (
+      <li>
+        <a
+          href={href}
+          {...linkTarget(href)}
+          class="inline-flex items-center gap-2 rounded-md border border-line px-3 py-1.5 font-mono text-sm text-fg no-underline transition-colors hover:border-blue hover:text-blue"
+        >
+          {kind === 'repo' && <SocialIcon name="github" />}
+          {label}
+          {kind === 'site' && <span aria-hidden="true">↗</span>}
+        </a>
+      </li>
+    );
+  })}
+</ul>

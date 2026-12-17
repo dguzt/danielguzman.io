@@ -29,7 +29,7 @@ src/
 ├── content/           # Markdown/MDX entries: projects/, posts/, videos/, talks/
 ├── content.config.ts  # Collection schemas (path may differ by Astro version)
 ├── i18n/              # ui.ts (UI strings, en + es) + utils.ts (getLang, useTranslations, localizePath)
-├── lib/               # site.ts (nav, social), routes.ts (isBuilt), paths.ts, home-content.ts (static until collections)
+├── lib/               # site.ts (nav, social), routes.ts (isBuilt), projects.ts (collection queries, projectHref)
 ├── styles/            # tokens.css (@theme), global.css (Tailwind entry + base styles)
 └── assets/            # Images processed by astro:assets
 docs/                  # DESIGN.md, MANUAL.md, design/frontend-blueprint.html
@@ -76,7 +76,7 @@ design-reference/      # Approved prototype (read-only)
 ### Add or update a project
 
 1. Create or edit `src/content/projects/<slug>.md`.
-2. Set `group` (learning | other), `status` (live | building | archived), `summary`, `role`, `stack`, `links`, and whether it has a detail page.
+2. Set `status` (building | live | paused | archived), `order` (1 is featured on the home page), `summary`, `stack`, `links`, and `page` (whether it has a detail page). Without a page, the row links to the first entry in `links`. On the project page, `links` render as buttons with an icon picked from the URL (`lib/links.ts`): GitHub logo for a repo, ↗ for any other site. Every external link on the site opens in a new tab through `linkTarget()`. Optional `cover` (`src` relative to the entry, plus `alt`) shows under the featured project on the home page; images go in `src/content/projects/images/`.
 3. **Rule:** a project only gets a link when its README or demo is presentable.
 4. Never describe features that don't exist yet.
 
@@ -85,9 +85,9 @@ design-reference/      # Approved prototype (read-only)
 1. Write the body once as a view: `src/views/AboutView.astro`. Get the language with `getLang(Astro.currentLocale)` and its text from `useTranslations(lang)` or a per-language content object.
 2. Create two thin page files that only render the view: `src/pages/about.astro` and `src/pages/es/about.astro`.
 3. Build links with `localizePath('/about', lang)`. Never hardcode `/es/`.
-4. That's it for the nav: `Nav` only shows items from `lib/site.ts` whose page exists (`lib/routes.ts` → `isBuilt`). The EN/ES toggle links to the same page in the other language when it exists, and to that language's home otherwise. `Seo` adds `hreflang` alternates only for pages built in both languages. Rows and links on the home page use `hrefIfBuilt`, so they become links when their page ships.
+4. That's it for the nav: `Nav` only shows items from `lib/site.ts` whose page exists (`lib/routes.ts` → `isBuilt`). The EN/ES toggle links to the same page in the other language when it exists, and to that language's home otherwise. `Seo` adds `hreflang` alternates only for pages built in both languages.
 
-### Change Admitidos' status loop
+### Change the status loop (projects with status `building`)
 
 - The words live in `src/i18n/ui.ts` (`status.*`). The animation lives in `StatusLoop.astro`. The shimmer shares the word cycle and delay, so it always finishes inside its word. Change words there; don't touch the CSS unless the timing changes.
 - Four words, 2s each. If you change the count, update the cycle duration and delays.

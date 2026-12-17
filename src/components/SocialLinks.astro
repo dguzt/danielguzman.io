@@ -1,6 +1,8 @@
 ---
 import type { Lang } from '@/i18n/ui';
+import SocialIcon from './SocialIcon.astro';
 import { useTranslations } from '@/i18n/utils';
+import { linkTarget } from '@/lib/links';
 import { socialLinks } from '@/lib/site';
 
 interface Props {
@@ -12,9 +14,10 @@ const t = useTranslations(lang);
 ---
 
 <ul class="flex flex-wrap gap-5" aria-label={t('social.label')}>
-  {socialLinks.map(({ label, href }) => (
+  {socialLinks.map(({ label, icon, href }) => (
     <li>
-      <a href={href} class="text-fg hover:text-white">
+      <a href={href} {...linkTarget(href)} class="inline-flex items-center gap-1.5 link text-fg">
+        <SocialIcon name={icon} />
         {label}
       </a>
     </li>

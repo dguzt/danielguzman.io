@@ -4,15 +4,15 @@ This is the source of truth for **what** the site is. `MANUAL.md` covers **how**
 
 ## 1. Purpose and audience
 
-- **Identity:** an engineer who builds learning products with AI.
-- **Tagline:** "I build things that teach." / "Construyo cosas que enseñan."
+- **Identity:** an engineer who builds things for real problems, and teaches.
+- **Tagline:** "I build things for real problems… and teach." / "Construyo cosas para problemas reales… y también enseño."
 - **Primary audiences:** CEOs and CTOs of edtech startups, and the Stanford LDT admissions committee.
 - **Secondary audience:** friends and acquaintances who may refer Daniel to teachers, principals, or schools.
 - **Not the audience:** recruiters, and clients of the consulting company (it gets its own site).
 
 ## 2. Content rules
 
-- **Only publish what exists.** Never announce future features or products. (Example: Admitidos shows only what's being built now: the results portal.)
+- **Only publish what exists.** Never announce future features or products. (Example: the site lists only shipped projects: Twiins and CoCapital.)
 - **Write about what you built or are building,** not ideas.
 - **One post a month**, as a personal goal. Never promised publicly.
 - **Critique patterns, not companies or people.**
@@ -45,9 +45,9 @@ Phase 3: /talks (visible from ~3 entries; audience filter + role tag)
 
 ## 5. Page content (launch)
 
-- **Home:** photo, name, tagline, location, social links → Admitidos (currently building, with status loop) → MakerLab (learning design) → latest post → "Also built: CoCapital, Tributo".
-- **Projects:** "Learning products" (Admitidos, MakerLab) and "Other builds" (CoCapital, Tributo). A project gets a link only when its page is ready.
-- **Project page:** back link, title, status, one-liner, meta (role, stack, links), then sections: problem → what I built / am building → what I'm learning → related content.
+- **Home:** photo, name, tagline, location, social links → latest build (the first project by `order`, with its status and cover image) → "Also built" (the rest, as rows).
+- **Projects:** one list, in `order`. A project links to its page when it has one, and to its own site otherwise.
+- **Project page:** back link, title, status, one-liner, links (as buttons), stack (as chips), then sections: problem → what I built / am building → what I'm learning → related content.
 - **Writing:** intro, tag filter, list. Empty tags show "nothing here yet".
 - **Post:** back link, date, tag, reading time, title, body, related project.
 - **About:** photo, three short paragraphs, "now", "before" (PUCP until 2025), "elsewhere".
@@ -90,10 +90,10 @@ Phase 3: /talks (visible from ~3 entries; audience filter + role tag)
 - **SectionHeading:** mono, muted, prefixed with `## `.
 - **Row:** title + description on the left, meta on the right; whole row is a link when it has a destination.
 - **StatusLoop:** see below.
-- **MetaList:** role / stack / links grid on project pages (`<dl>`).
+- **ProjectLinks / StackList:** a project's links as icon buttons, and its stack as chips.
 - **LangBadge:** "Artículo en inglés" on English-only posts in the Spanish UI.
 
-### StatusLoop (Admitidos)
+### StatusLoop (any project with status `building`)
 
 Replaces a static "in progress" label with a Claude-style reasoning loop: `✻ building… → thinking… → testing… → pivoting…` (ES: `construyendo… → pensando… → probando… → pivoteando…`).
 
@@ -132,3 +132,5 @@ Replaces a static "in progress" label with a Claude-style reasoning loop: `✻ b
 | "dg" monogram favicon                                    | Personal and legible at 16px; replaces Astro's default icon                         |
 | Built-in i18n routing, one view per page                 | Astro's documented layout (`pages/es/`); views keep each page's markup in one place |
 | Bilingual root 404                                       | Astro only outputs the root 404 as a real 404 page                                  |
+| Launch with Twiins and CoCapital only; no project groups | Only shipped work; Admitidos, MakerLab and Tributo had nothing to show yet          |
+| Tagline names building and teaching, not edtech products | Twiins and CoCapital aren't edtech; teaching is what Daniel does today              |
